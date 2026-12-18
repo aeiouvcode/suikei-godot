@@ -26,6 +26,23 @@ body {
 	outline: none;
 }
 
+/* A keyboard user reaches this canvas - it is a tab stop, and on this page it carries
+   role=application and a label - and until now nothing on screen showed them that they had.
+   The ring is drawn on :focus-visible only, so a touch or mouse player sees exactly what they
+   saw before; outline-offset is negative so the ring sits inside the viewport rather than
+   being clipped by it. */
+/* A keyboard user reaches this canvas - it is a tab stop, and on this page it carries
+   role=application and a label - and nothing on screen showed them that they had. The ring is
+   scoped to html.kb, which the script at the end of the body sets on the first real key press:
+   the engine focuses the canvas itself when it boots, and Chrome treats that focus as
+   keyboard-visible, so an unscoped :focus-visible ring would be painted for every visitor at
+   load. Scoped this way it appears when a keyboard user navigates and never for a touch or
+   mouse user. outline-offset is negative so the viewport does not clip it. */
+html.kb #canvas:focus-visible {
+	outline: 3px solid #e0e0e0;
+	outline-offset: -3px;
+}
+
 #status, #status-splash, #status-progress {
 	position: absolute;
 	left: 0;
@@ -202,5 +219,11 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<script>
+/* Marks the document on the first real key press. The canvas is focused by the engine at boot and
+   Chrome treats that as keyboard-visible, so the focus ring in the style block is scoped to this
+   class: a keyboard user sees it when they navigate, a touch or mouse user never does. */
+addEventListener('keydown', function () { document.documentElement.classList.add('kb'); }, true);
+</script>
+</body>
 </html>
