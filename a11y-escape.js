@@ -32,8 +32,11 @@
     b.type = 'button';
     b.id = 'kb-exit';
     b.textContent = 'Leave the game';
-    b.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;' +
-      'overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;';
+    // A CLASS, NOT AN INLINE STYLE. style.cssText writes a style ATTRIBUTE, which a style-src
+    // without 'unsafe-inline' refuses - measured on the served page at 06:17, Chrome naming the
+    // hash it would need and refusing the declaration that hides this button. The rule lives in
+    // the page's own stylesheet as .kb-exit, so nothing here depends on an inline style applying.
+    b.className = 'kb-exit';
     // Taking the escape has to land somewhere visible. cv.blur() alone left focus on this clipped
     // button, so the pill would keep naming an action the user had already taken. Move to the first
     // real control after the canvas, or to the document body, which is out of the game either way.
@@ -64,19 +67,18 @@
     // it leaves focus there. A pill carries the button's own label while it holds focus: fixed, so
     // it cannot shift the canvas, at the bottom edge, at a real type size, with a ring. A pointer
     // user never focuses the button, so they never see it.
-    var css = document.createElement('style');
-    css.textContent =
-      '#kb-pill{position:fixed;left:12px;bottom:12px;z-index:2147483647;display:none;' +
-      'max-width:calc(100% - 24px);padding:8px 12px;font:14px/1.2 system-ui,sans-serif;' +
-      'color:#efefef;background:#07080d;border:2px solid #f4efe4;border-radius:6px;' +
-      'box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none;text-align:left}';
-    document.head.appendChild(css);
+    // Same reason one line up: the pill's styling is .kb-pill in the page's stylesheet, with
+    // .kb-pill.kb-on for the visible state, so this script injects no <style> element at all.
     var pill = document.createElement('div');
     pill.id = 'kb-pill';
+    pill.className = 'kb-pill';
     pill.setAttribute('aria-hidden', 'true');
     document.body.appendChild(pill);
-    b.addEventListener('focus', function () { pill.textContent = b.textContent; pill.style.display = 'block'; });
-    b.addEventListener('blur', function () { pill.style.display = 'none'; });
+    b.addEventListener('focus', function () {
+      pill.textContent = b.textContent;
+      pill.classList.add('kb-on');
+    });
+    b.addEventListener('blur', function () { pill.classList.remove('kb-on'); });
 
     // Marks the document on the first real key press so the focus ring in the style block can be
     // scoped to html.kb: the engine focuses the canvas at boot and Chrome counts that as

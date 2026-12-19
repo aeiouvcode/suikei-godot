@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FrAicMI9LDmmCi5GaYIOhbgBK1dOO50fDxd69lF3jfE=' 'sha256-otxIlHWG9NW0o5dNGANaNCw2Q6xh03dtAu2mnNWp1Uo=' 'sha256-tE2K221tBBeAd/6NeDBnJjkjNdLMj9Do3VkPNQxss+o='; style-src 'self' 'sha256-aGqKd3HNQ69Co56Jxi8Nqq5es72eBj3liDUyBhb42Qo='; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FrAicMI9LDmmCi5GaYIOhbgBK1dOO50fDxd69lF3jfE=' 'sha256-otxIlHWG9NW0o5dNGANaNCw2Q6xh03dtAu2mnNWp1Uo=' 'sha256-tE2K221tBBeAd/6NeDBnJjkjNdLMj9Do3VkPNQxss+o='; style-src 'self' 'sha256-HqQ17gfBN7W+wHKtbEXTQsVMaOYjzHOhHF5RcZqbaI4='; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>SUIKEI - Clear Stream Angler</title>
 		<style>
@@ -93,7 +93,10 @@ html.kb #canvas:focus-visible {
 	text-align: center;
 	z-index: 1;
 }
-		</style>
+		.kb-exit{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.kb-pill{position:fixed;left:12px;bottom:12px;z-index:2147483647;display:none;max-width:calc(100% - 24px);padding:8px 12px;font:14px/1.2 system-ui,sans-serif;color:#efefef;background:#07080d;border:2px solid #f4efe4;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none;text-align:left}
+.kb-pill.kb-on{display:block}
+</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta name="theme-color" content="#0b3b38">
